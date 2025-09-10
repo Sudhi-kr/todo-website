@@ -1,0 +1,166 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family:/* system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif*/"Poppins", sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80")
+    no-repeat center center fixed;
+  background-size: cover;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  min-height:600px;
+  background:rgba(255, 255, 255, 0.9);
+  margin:40px auto;
+  border:0px solid #333333;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 25px 30px rgba(0,0,0,0.25);
+}
+.input-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 600px; /* controls the overall input area width */
+}
+
+h1 {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 24px;
+}
+
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#taskInput,#monthlyInput {
+  flex: 1;
+  width: 70%;
+  max-width: 600px;
+  padding: 12px 15px;
+  border: 2px solid #e3e6ef;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-right: 10px;
+  outline: none;
+}
+
+#taskInput:focus 
+#monthlyInput{ border-color: #8ab4f8; }
+
+#addBtn,
+#monthlyAddBtn {
+  padding: 10px 14px;
+  border: none;
+  background: #4f8cff;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#addBtn:hover,
+#monthlyAddBtn:hover { filter: brightness(0.95); }
+
+#taskList,
+#monthlyTaskList{
+  list-style: none;
+  padding: 20px;
+  width: 90%;          
+  margin: 20px auto;
+  border: 2px solid #333;     
+  border-radius: 12px;         
+  background: #fdfdfd;          
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#taskList li,
+#monthlyTaskList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f9f9f9;
+  border: 2px solid #ccc;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: fadeIn 0.3s ease;
+}
+
+#taskList li:hover,
+#monthlyTaskList li:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+
+#taskList li.completed .text {
+  text-decoration: line-through;
+  color: #8e99ab;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  background: #eee;
+  transition: background 0.3s;
+}
+
+.tab-btn.active {
+  background: #2196f3;
+  color: white;
+  font-weight: bold;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.btn.toggle { background: #e3f5e5; }
+.btn.delete { background: #ffe5e5; }

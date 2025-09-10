@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List (Full-Stack)</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="daily">Daily</button>
+      <button class="tab-btn" data-tab="monthly">Monthly</button>
+    </div>
+
+    
+
+   <!--<div class="input-section">
+ts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  -->
+    <div id="daily" class="tab-content active">
+      <h2 style="text-align: center;">Daily To-Do List</h2>
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Enter daily task">
+        <input id="startTime" type="time" />
+        <input id="endTime" type="time" />
+        <button id="addBtn">Add</button>
+      </div>
+      <ul id="taskList"></ul>
+    </div>
+  
+ 
+
+
+    <!-- Monthly To-Do -->
+    <div id="monthly" class="tab-content">
+      <h2 style="text-align: center;">Monthly To-Do List</h2>
+      <div class="input-group">
+        <input type="text" id="monthlyInput" placeholder="Enter monthly task">
+        <button id="monthlyAddBtn">Add</button>
+      </div>
+      <ul id="monthlyTaskList"></ul>
+    </div>
+
+  </div>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="monthly.js"></script>
+  <script>
+    // Simple tab switching
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const contents = document.querySelectorAll(".tab-content");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        contents.forEach(c => c.classList.remove("active"));
+
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
